@@ -23,8 +23,8 @@ int WINAPI WinMain(
     auto last = Clock::now();
 
     //rp rp1(0, 0, 0, 0x00FF0000);
-    np np1(-0.5, 0.5, 2, 0x00FF0000);
-    double vz = 1;
+    np vertex[4] = {np(-1, 1, 0.5, 0x00FF0000), np(-1, -1, 0.5, 0x00FF0000), np(1, -1, 0.5, 0x00FF0000), np(1, 1, 0.5, 0x00FF0000)};
+    double vz = 1; //velocity along z axis
     //sam.setPoint(rp1);
 
     while (sam.update()) {
@@ -36,8 +36,10 @@ int WINAPI WinMain(
         sam.clear();
         
         //game logic....
-        sam.setPoint(np1);
-        np1.z += (vz * dt);
+        for (int i = 0; i < 4; i++) {
+            sam.setPoint(vertex[i]);
+            vertex[i].z += (vz * dt);
+        }
         
         std::this_thread::sleep_for(chrono::milliseconds(frameRate));
     }

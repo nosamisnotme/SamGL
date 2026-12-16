@@ -63,13 +63,14 @@ px SamGL::denormalize(const px& p) const {
 }
 //convert from 3d normalized position to 2d normalized position, {x:[-1,1], y:[-1,1], z:[-1,1]} -> {x:[-1,1], y:[-1,1]}
 px SamGL::project(const np& p) {
-	double proj_x = p.x / p.z;
-	double proj_y = p.y / p.z;
+	double proj_x = p.x / p.z / ASPECT;
+	double proj_y = p.y / p.z / ASPECT;
 	return px(proj_x, proj_y, p.color);
 }
 
 //project 3d point to x,y position on screen
 void SamGL::setPoint(const np& p) {
+	if (p.z <= 0) return;
 	px norm_px = project(p);
 	setPixel(norm_px);
 }
