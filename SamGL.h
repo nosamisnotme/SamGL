@@ -18,6 +18,7 @@ private:
 	//client scaled resolution
 	const int CLIENT_WIDTH = RES_WIDTH / SCALE;
 	const int CLIENT_HEIGHT = RES_HEIGHT / SCALE;
+	const double ASPECT = static_cast<double>(CLIENT_WIDTH) / CLIENT_HEIGHT;
 
 	Framebuffer* fb = nullptr;
 	Window* wnd = nullptr;
