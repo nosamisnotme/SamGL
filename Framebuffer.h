@@ -1,3 +1,12 @@
+/*
+nosamisnotme
+12/20/2026
+SamGL
+File: Framebuffer.h
+Description:
+    
+*/
+
 #pragma once
 
 #include <cstdint>

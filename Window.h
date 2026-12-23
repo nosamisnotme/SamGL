@@ -1,3 +1,11 @@
+/*
+nosamisnotme
+12/20/2026
+SamGL
+File: Window.h
+Description:
+    
+*/
 #pragma once
 #include <windows.h>
 #include "Framebuffer.h"

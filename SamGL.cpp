@@ -1,7 +1,17 @@
-﻿#include "SamGL.h"
+﻿/*
+nosamisnotme
+12/20/2026
+SamGL
+File: SamGL.cpp
+Description: 
+	Contains the main graphics library base class functionality.
+*/
 
-SamGL::SamGL(const int RES_WIDTH, const int RES_HEIGHT, const int SCALE, const char* TITLE, HINSTANCE hInstance, int nCmdShow) :
-	RES_WIDTH(RES_WIDTH), RES_HEIGHT(RES_HEIGHT), SCALE(SCALE), TITLE(TITLE) {
+#include "SamGL.h"
+
+SamGL::SamGL(const int RES_WIDTH, const int RES_HEIGHT, const int SCALE, const char* TITLE, HINSTANCE hInstance, int nCmdShow) : 
+RES_WIDTH(RES_WIDTH), RES_HEIGHT(RES_HEIGHT), SCALE(SCALE)
+{
 	try {
 		//initialize framebuffer then clear
 		fb = new Framebuffer(CLIENT_WIDTH, CLIENT_HEIGHT);
@@ -23,18 +33,10 @@ SamGL::SamGL(const int RES_WIDTH, const int RES_HEIGHT, const int SCALE, const c
 	}
 }
 
-void SamGL::setPixel(const px& p) {
-	//if ! isNormal(p) throw(PIXEL_OOB)
-	
-	//transform normalized to client resolution dimensions
-	//denormalize(p);
-
-	//initialize pixel in Framebuffer (round to closest whole client pixel position)
-	px real_p = denormalize(p);
-	int x = static_cast<int>(std::round(real_p.x));
-	int y = static_cast<int>(std::round(real_p.y));
-	if (x < 0 || x >= CLIENT_WIDTH || y < 0 || y >= CLIENT_HEIGHT) return;
-	fb->setPixel(x,y,p.color);
+void SamGL::setPixel(double x_ndc, double y_ndc, uint32_t color) {
+	screenPos p = toScreen(x_ndc, y_ndc);
+	if ((p.x < 0) || (p.x >= CLIENT_WIDTH) || (p.y < 0) || (p.y >= CLIENT_HEIGHT)) return;
+	fb->setPixel(p.x, p.y, color);
 }
 
 //IMPORTANT!!!!!!!!!
@@ -55,22 +57,9 @@ void SamGL::clear() {
 	fb->clear(0);
 }
 
-//convert from 2d normalized position to real position, {x:[-1,1], y:[-1,1]} -> {x:[0,CLIENT_WIDTH], y:[0,CLIENT_HEIGHT]}
-px SamGL::denormalize(const px& p) const {
-	double real_x = (p.x + 1) * (static_cast<double>(CLIENT_WIDTH - 1) / 2);
-	double real_y = (1 - p.y) * (static_cast<double>(CLIENT_HEIGHT - 1) / 2);
-	return px(real_x, real_y, p.color);
-}
-//convert from 3d normalized position to 2d normalized position, {x:[-1,1], y:[-1,1], z:[-1,1]} -> {x:[-1,1], y:[-1,1]}
-px SamGL::project(const np& p) {
-	double proj_x = p.x / p.z / ASPECT;
-	double proj_y = p.y / p.z / ASPECT;
-	return px(proj_x, proj_y, p.color);
+screenPos SamGL::toScreen(double x_ndc, double y_ndc) const {
+	int x = static_cast<int>(round((x_ndc + 1) * (CLIENT_WIDTH - 1) / 2));
+	int y = static_cast<int>(round((1 - y_ndc) * (CLIENT_HEIGHT - 1) / 2));
+	return screenPos(x, y);
 }
 
-//project 3d point to x,y position on screen
-void SamGL::setPoint(const np& p) {
-	if (p.z <= 0) return;
-	px norm_px = project(p);
-	setPixel(norm_px);
-}

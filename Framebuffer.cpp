@@ -18,9 +18,7 @@ int Framebuffer::getHeight() const {
 	
 // set an individual pixel
 void Framebuffer::setPixel(int x, int y, uint32_t color) {
-	if ((x < 0) || (x >= width) || (y < 0) || (y >= height)) {
-		return;
-	}
+	if ((x < 0) || (x >= width) || (y < 0) || (y >= height)) return;
 	else {
 		pixels[x + (static_cast<std::vector<uint32_t, std::allocator<uint32_t>>::size_type>(y) * width)] = color;
 	}
@@ -28,9 +26,7 @@ void Framebuffer::setPixel(int x, int y, uint32_t color) {
 
 // get an individual pixel
 uint32_t Framebuffer::getPixel(int x, int y) const {
-	if ((x < 0) || (x > width) || (y < 0) || (y > width)) {
-		return 0;
-	}
+	if ((x < 0) || (x >= width) || (y < 0) || (y >= height)) return 0;
 	else {
 		return pixels[x + (static_cast<std::vector<uint32_t, std::allocator<uint32_t>>::size_type>(y) * width)];
 	}
@@ -38,11 +34,7 @@ uint32_t Framebuffer::getPixel(int x, int y) const {
 
 // clear framebuffer, DEFAULT = BLACK
 void Framebuffer::clear(uint32_t color = 0) {
-	for (int i = 0; i < width; i++) {
-		for (int j = 0; j < height; j++) {
-			setPixel(i, j, color);
-		}
-	}
+	std::fill(pixels.begin(), pixels.end(), color);
 }
 
 // get raw pixel data
