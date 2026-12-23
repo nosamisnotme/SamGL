@@ -1,3 +1,12 @@
+/*
+nosamisnotme
+12/20/2026
+SamGL
+File: Window.cpp
+Description:
+
+*/
+
 #include"Window.h"
 
 // constructor
@@ -29,17 +38,14 @@ bool Window::create(const char* title) {
     }
 
     // create window
+    RECT r{ 0, 0, width, height };
+    AdjustWindowRect(&r, WS_OVERLAPPEDWINDOW, FALSE);
+
     hwnd = CreateWindowEx(
-        0,
-        title,
-        title,
-        WS_OVERLAPPEDWINDOW,
+        0, title, title, WS_OVERLAPPEDWINDOW,
         CW_USEDEFAULT, CW_USEDEFAULT,
-        width, height,
-        nullptr,
-        nullptr,
-        hInstance,
-        nullptr
+        r.right - r.left, r.bottom - r.top,
+        nullptr, nullptr, hInstance, nullptr
     );
 
     return hwnd != nullptr;

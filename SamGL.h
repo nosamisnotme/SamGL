@@ -1,4 +1,13 @@
-﻿#pragma once
+﻿/*
+nosamisnotme
+12/20/2026
+SamGL
+File: SamGL.h
+Description: 
+	The main graphics header file
+*/
+
+#pragma once
 
 #include<windows.h>
 #include<cmath>
@@ -23,20 +32,18 @@ private:
 	Framebuffer* fb = nullptr;
 	Window* wnd = nullptr;
 
+	screenPos toScreen(double x_ndc, double y_ndc) const;
+
 public:
 	//create new graphical window, needs resolution, scale and application title.
-	SamGL(const int RES_WIDTH, const int RES_HEIGHT, const int SCALE, const char* TITLE, 
+	SamGL(const int RES_WIDTH, const int RES_HEIGHT, const int SCALE, const char* TITLE,
 		//pass directly from main
-		HINSTANCE hInstance,
-		int nCmdShow);
+		HINSTANCE hInstance, int nCmdShow);
 
-	void setPixel(const px& p);
-	void setPoint(const np& p);
+	void setPixel(double x_ndc, double y_ndc, uint32_t color);
 	bool update();
 	void clear(uint32_t color);
 	void clear();//default color = black
 protected:
-	px denormalize(const px& p) const;
-	//convert from (x,y)-normalized 3d position to real 2d position, {x:[-1,1], y:[-1,1], z:(-inf,inf)} -> {x:[0,CLIENT_WIDTH], y:[0,CLIENT_HEIGHT]}
-	px project(const np& p);
+	void drawLine(const Vec3& a, const Vec3& b);   
 };
