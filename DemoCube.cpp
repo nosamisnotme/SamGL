@@ -50,6 +50,7 @@ int WINAPI WinMain(
             //clear screen
             sam.clear();
 
+
             //game logic....
             sam.setPixel(0, 0, 0x00ffffff);
         }
