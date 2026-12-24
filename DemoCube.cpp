@@ -14,12 +14,13 @@ Description: (Contains a main compiler entrypoint)
 #include<chrono>
 using namespace std;
 
-const int RES_W = 1280;
-const int RES_H = 720;
-const int SCALE = 4;
-const char* TITLE = "GL TEST";
+const int RES_W = 1800;
+const int RES_H = 1125;
+const int SCALE = 2;
+const char* TITLE = "SamGL TEST CUBE";
 const int FPS = 60;
-const double ASPECT = RES_W / RES_H;
+const int FOV = 60;
+const double ASPECT = double(RES_W) / RES_H;
 
 
 int WINAPI WinMain(
@@ -33,29 +34,33 @@ int WINAPI WinMain(
     //initialize SamGL
     SamGL sam(RES_W, RES_H, SCALE, TITLE, hInstance, nCmdShow);
 
+    //initialize clock
     using Clock = std::chrono::steady_clock;
     const auto frameRate = std::chrono::milliseconds(1000 / FPS);
     auto last = Clock::now();
 
-    const double moveSpeed = std::chrono::duration<double>(std::chrono::milliseconds(200)).count();
+    //initialize objects(cube)
+    Cube c1(0, 0, 0, 2);
 
-   
+    //initialize camera at (0,0,5)
+    Mat4 view = translationMatrix(0,0,5);
+    //initialize perspective matrix(handles aspect ratio and FOV)
+    Mat4 proj = perspectiveMatrix(rad(FOV), ASPECT, 0.1, 100);
+
     while (sam.update()) {
+        sam.clear();
         //get dt to get velocity/update points properly
         auto now = Clock::now();
         double dt = std::chrono::duration<double>(now - last).count();
+        last = now;
         
-        if (dt > moveSpeed) {
-            last = now;
-            //clear screen
-            sam.clear();
+        //rotate cube
+        c1.rotate(dt * 0.5, dt * 0.5, 0);
+        
+        //draw cube
+        sam.draw(c1,view,proj);
 
-
-            //game logic....
-            sam.setPixel(0, 0, 0x00ffffff);
-        }
-
-        std::this_thread::sleep_for(chrono::milliseconds(frameRate));
+        std::this_thread::sleep_for(frameRate);
     }
 
     return 0;
