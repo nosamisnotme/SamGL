@@ -10,13 +10,13 @@ if (POLICY CMP0141)
   set(CMAKE_WIN32_EXECUTABLE TRUE)
 endif()
 
-project ("SamGL")
+project ("SamGL_CUBE")
 
 # Add source to this project's executable.
-add_executable (SamGL "SamGL.cpp" "SamGL.h" "DemoCube.cpp" "Helper.h" "Window.h" "Window.cpp" "Framebuffer.h" "Framebuffer.cpp" "MathHelper.h" "Object.h" "Cube.h")
+add_executable (SamGL_CUBE "SamGL.cpp" "SamGL.h" "DemoCube.cpp" "Helper.h" "Window.h" "Window.cpp" "Framebuffer.h" "Framebuffer.cpp" "MathHelper.h" "Object.h" "Cube.h")
 
 if (CMAKE_VERSION VERSION_GREATER 3.12)
-  set_property(TARGET SamGL PROPERTY CXX_STANDARD 20)
+  set_property(TARGET SamGL_CUBE PROPERTY CXX_STANDARD 20)
 endif()
 
 # TODO: Add tests and install targets if needed.
