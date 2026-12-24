@@ -117,14 +117,14 @@ struct Mat4 {
 	}
 };
 //4x4 Matrix functions
-inline Mat4 translate(double tx, double ty, double tz) {
+inline Mat4 translationMatrix(double tx, double ty, double tz) {
 	Mat4 t = Mat4().identity();
 	t[0][3] = tx;
 	t[1][3] = ty;
 	t[2][3] = tz;
 	return t;
 }
-inline Mat4 scale(double sx, double sy, double sz) {
+inline Mat4 scaleMatrix(double sx, double sy, double sz) {
 	Mat4 t = Mat4().identity();
 	t[0][0] = sx;
 	t[1][1] = sy;
@@ -134,7 +134,7 @@ inline Mat4 scale(double sx, double sy, double sz) {
 //Rotation functions:
 //produces a 4x4 matrix that if you multiply a 4x1 vector by,
 //will result in a 4x1 vector rotated about the axis the specified amount of radians
-inline Mat4 rotateX(double radians) {
+inline Mat4 rotateXMatrix(double radians) {
 	double c = cos(radians);
 	double s = sin(radians);
 
@@ -146,7 +146,7 @@ inline Mat4 rotateX(double radians) {
 
 	return rot_x;
 }
-inline Mat4 rotateY(double radians) {
+inline Mat4 rotateYMatrix(double radians) {
 	double c = cos(radians);
 	double s = sin(radians);
 
@@ -158,7 +158,7 @@ inline Mat4 rotateY(double radians) {
 
 	return rot_y;
 }
-inline Mat4 rotateZ(double radians) {
+inline Mat4 rotateZMatrix(double radians) {
 	double c = cos(radians);
 	double s = sin(radians);
 
@@ -172,7 +172,7 @@ inline Mat4 rotateZ(double radians) {
 }
 //Calculate 4x4 perspective matrix
 //needs camera FOV (radians), aspect ratio, near distance along z(closest distance to camera point is rendered), far distance along z(max view distance)
-inline Mat4 perspective(double FOV, double aspect, double zn, double zf) {
+inline Mat4 perspectiveMatrix(double FOV, double aspect, double zn, double zf) {
 	double f = (1 / tan(FOV / 2));
 
 	Mat4 p = {};

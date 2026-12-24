@@ -14,6 +14,8 @@ Description:
 #include"Framebuffer.h"
 #include"Window.h"
 #include"Helper.h"
+#include"Object.h"
+#include"Cube.h"
 
 
 class SamGL {
@@ -44,6 +46,6 @@ public:
 	bool update();
 	void clear(uint32_t color);
 	void clear();//default color = black
-protected:
-	void drawLine(const Vec3& a, const Vec3& b);   
+	void drawLine(double x0_ndc, double y0_ndc, double x1_ndc, double y1_ndc, uint32_t color);
+	void draw(const Object& o, const Mat4& view, const Mat4& proj);
 };
